@@ -47,7 +47,7 @@
   background-color: var(--palette-blue-300);
 }
 
-@media (max-width: 1024px) {
+@media not (any-pointer: fine) {
   .overlay {
     display: flex;
   }

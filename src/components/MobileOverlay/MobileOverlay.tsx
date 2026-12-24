@@ -23,7 +23,8 @@ export function MobileOverlay() {
         <h2>Desktop only</h2>
         <p>
           Unfortunately, the keyboard tester currently only works on desktop computers.
-          Please open this website on a PC or laptop.
+          Please open this website on a PC or laptop, or connect a physical keyboard
+          and press any key.
         </p>
         <button className={styles.shareButton} onClick={handleShare}>
           Share link

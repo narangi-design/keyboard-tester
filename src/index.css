@@ -22,9 +22,9 @@
   --bg-primary: var(--palette-blue-600);
 
   /* The keyboard grid is 94 columns + 93 gaps = 187 units wide.
-     One unit is 8px on wide screens and shrinks so the keyboard
-     always fits the viewport. */
-  --unit: min(8px, (100vw - 6rem) / 187);
+     One unit is 8px on wide screens and shrinks so the keyboard fits
+     the viewport, down to 5px; narrower windows scroll horizontally. */
+  --unit: clamp(5px, (100vw - 6rem) / 187, 8px);
   --key-gap: var(--unit);
   --min-key-height: calc(var(--unit) * 6.5);
   --content-width: calc(var(--unit) * 187);
@@ -59,8 +59,13 @@ body {
   flex: 1;
   display: flex;
   justify-content: center;
-  align-items: center;
   flex-direction: column;
+}
+
+/* Auto margins center the content but, unlike align-items: center,
+   keep it scrollable when a narrow window is smaller than the keyboard. */
+.layout, footer {
+  margin-inline: auto;
 }
 
 .layout {
@@ -98,8 +103,10 @@ a {
   padding: 4rem 0;
 }
 
-@media (max-width: 1024px) {
-  .app {
+/* Touch-only devices (no mouse or touchpad) get the overlay instead,
+   until a key press shows that a physical keyboard is connected. */
+@media not (any-pointer: fine) {
+  .app:not(.keyboard-detected) {
     display: none;
   }
 }
