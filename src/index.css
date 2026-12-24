@@ -21,9 +21,13 @@
 
   --bg-primary: var(--palette-blue-600);
 
-  --min-key-height: 52px;
-  --min-key-width: var(--key-height);
-  --key-gap: 8px;
+  /* The keyboard grid is 94 columns + 93 gaps = 187 units wide.
+     One unit is 8px on wide screens and shrinks so the keyboard
+     always fits the viewport. */
+  --unit: min(8px, (100vw - 6rem) / 187);
+  --key-gap: var(--unit);
+  --min-key-height: calc(var(--unit) * 6.5);
+  --content-width: calc(var(--unit) * 187);
   
   display: flex;
 
@@ -47,6 +51,7 @@ html, body {
 body {
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-height: 100vh;
 }
 
@@ -64,6 +69,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: start;
+  width: var(--content-width);
 }
 
 h1 {
@@ -100,9 +106,9 @@ a {
 
 footer {
   margin-top: auto;
-  padding: 2rem;
+  padding: 2rem 0;
   text-align: left;
-  width: 100vw;
+  width: var(--content-width);
   color: var(--text-body-primary);
   font-size: 14px;
 }

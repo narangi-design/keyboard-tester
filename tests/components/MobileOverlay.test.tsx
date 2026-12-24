@@ -1,11 +1,11 @@
 import { render, fireEvent } from '@testing-library/react'
 import { MobileOverlay } from '../../src/components/MobileOverlay'
 
-test('renders keyboard icon, title, description and share button', () => {
-  const { getByText } = render(<MobileOverlay />)
-  expect(getByText(/⌨/)).toBeInTheDocument()
-  expect(getByText(/desktop/i)).toBeInTheDocument()
-  expect(getByText(/share/i)).toBeInTheDocument()
+test('renders logo, title, description and share button', () => {
+  const { getByAltText, getByRole } = render(<MobileOverlay />)
+  expect(getByAltText(/logo/i)).toBeInTheDocument()
+  expect(getByRole('heading', { name: /desktop only/i })).toBeInTheDocument()
+  expect(getByRole('button', { name: /share/i })).toBeInTheDocument()
 })
 
 test('calls navigator.share when available', async () => {

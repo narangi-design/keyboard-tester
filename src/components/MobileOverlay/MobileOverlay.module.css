@@ -33,6 +33,7 @@
   color: var(--palette-white);
   border: 1px solid var(--palette-blue-300);
   cursor: pointer;
+  font-family: inherit;
   font-size: 1rem;
   transition: background-color 0.2s;
   width: 100%;
