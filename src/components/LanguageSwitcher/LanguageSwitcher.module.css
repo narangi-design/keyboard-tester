@@ -1,0 +1,54 @@
+/* Styled like a keyboard key and exactly as wide as the numpad
+   (16 columns + 15 gaps = 31 units), so it lines up with it. */
+.switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  width: calc(var(--unit) * 31);
+}
+
+.label {
+  font-size: 14px;
+  color: var(--text-body-primary);
+}
+
+.select {
+  appearance: none;
+  width: 100%;
+  height: var(--min-key-height);
+  padding: 0 calc(var(--unit) * 4) 0 calc(var(--unit) * 1.5);
+  font-family: inherit;
+  font-size: max(14px, calc(var(--unit) * 2));
+  font-weight: 600;
+  color: #ECEFF1;
+  color-scheme: dark;
+  background-color: #607D8B;
+  /* Chevron drawn with two gradients so it needs no image file. */
+  background-image:
+    linear-gradient(45deg, transparent 50%, #ECEFF1 50%),
+    linear-gradient(135deg, #ECEFF1 50%, transparent 50%);
+  background-position:
+    calc(100% - var(--unit) * 2.5 - 5px) 50%,
+    calc(100% - var(--unit) * 2.5) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.select:hover {
+  background-color: var(--palette-blue-300);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--palette-blue-100);
+  outline-offset: 2px;
+}
+
+.select option {
+  font-weight: 400;
+  background-color: var(--palette-blue-500);
+}

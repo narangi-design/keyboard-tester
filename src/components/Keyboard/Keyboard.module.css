@@ -1,6 +1,6 @@
 .keyboard {
   display: grid;
-  grid-template-columns: repeat(94, var(--key-gap));
+  grid-template-columns: repeat(93, var(--key-gap));
   grid-auto-rows: var(--min-key-height);
   gap: var(--key-gap);
 }

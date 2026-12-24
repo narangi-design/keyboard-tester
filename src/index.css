@@ -21,13 +21,13 @@
 
   --bg-primary: var(--palette-blue-600);
 
-  /* The keyboard grid is 94 columns + 93 gaps = 187 units wide.
+  /* The keyboard grid is 93 columns + 92 gaps = 185 units wide.
      One unit is 8px on wide screens and shrinks so the keyboard fits
      the viewport, down to 5px; narrower windows scroll horizontally. */
-  --unit: clamp(5px, (100vw - 6rem) / 187, 8px);
+  --unit: clamp(5px, (100vw - 6rem) / 185, 8px);
   --key-gap: var(--unit);
   --min-key-height: calc(var(--unit) * 6.5);
-  --content-width: calc(var(--unit) * 187);
+  --content-width: calc(var(--unit) * 185);
   
   display: flex;
 
@@ -101,6 +101,14 @@ a {
 
 .app {
   padding: 4rem 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
 }
 
 /* Touch-only devices (no mouse or touchpad) get the overlay instead,
